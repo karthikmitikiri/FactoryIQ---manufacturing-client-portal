@@ -1,0 +1,32 @@
+.login section {
+  justify-content: center;
+  gap: 22px;
+  padding: 4vw;
+}
+.login .logo {
+  width: 190px;
+  align-self: flex-start;
+  border-radius: 12px;
+}
+.login .art {
+  width: 100%;
+  max-width: 560px;
+}
+.login h1 {
+  font-size: clamp(28px, 3.2vw, 48px);
+}
+.login section small {
+  color: #c6f36b;
+  font-size: 14px;
+  border-top: 1px solid #ffffff26;
+  padding-top: 16px;
+}
+.login .by {
+  margin: -10px 0 0;
+  color: var(--mute);
+}
+@media (max-width: 700px) {
+  .login .art {
+    display: none;
+  }
+}
