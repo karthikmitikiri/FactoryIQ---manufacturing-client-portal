@@ -54,7 +54,7 @@ const api = async (url, token, method = "GET", body) => {
     method,
     headers: {
       "Content-Type": "application/json",
-      ...(token && { "X-Token": token }),
+      ...(token && { Authorization: "Bearer " + token }),
     },
     body: body && JSON.stringify(body),
   });
@@ -142,11 +142,13 @@ function Login({ onLogin }) {
         <img className="art" src="/factory.svg" alt="" />
         <h1>Every program, line and repair, in one live view.</h1>
         <p>
-          FactoryIQ is a client portal provided by [Company name]. Follow your programs
-          from R&amp;D through production, quality, supply chain and
+          FactoryIQ is a client portal provided by [Company name]. Follow your
+          programs from R&amp;D through production, quality, supply chain and
           after-sales.
         </p>
-        <small>Provided by [Company's name] for its clients and internal teams</small>
+        <small>
+          Provided by [Company's name] for its clients and internal teams
+        </small>
       </section>
       <form onSubmit={submit}>
         <h2>{title}</h2>
