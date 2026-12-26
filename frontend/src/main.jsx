@@ -49,8 +49,11 @@ const Icon = ({ k }) => (
 const Badge = ({ v }) => (
   <span className={"badge " + v.replace(" ", "-")}>{v}</span>
 );
+
+const API_BASE_URL = import.meta.env.VITE_API_URL;
+
 const api = async (url, token, method = "GET", body) => {
-  const r = await fetch("/api" + url, {
+  const r = await fetch(`${API_BASE_URL}/api${url}`, {
     method,
     headers: {
       "Content-Type": "application/json",
@@ -58,9 +61,14 @@ const api = async (url, token, method = "GET", body) => {
     },
     body: body && JSON.stringify(body),
   });
+
   if (!r.ok) throw r.status;
+
   return r.json();
 };
+
+export default api;
+
 
 function Login({ onLogin }) {
   const blank = {
